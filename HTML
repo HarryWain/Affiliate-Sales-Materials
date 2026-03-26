@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bonsai — Partner Distribution Pack</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:        #0f0f0d;
+    --paper:      #f7f5f0;
+    --cream:      #edeae2;
+    --teal:       #1a5c52;
+    --teal-mid:   #1e6b5f;
+    --teal-light: #207a6e;
+    --teal-pale:  #e4f2f0;
+    --teal-faint: #f0f8f7;
+    --moss:       #2d5a3d;
+    --moss-pale:  #e8f2eb;
+    --gold:       #a07820;
+    --gold-light: #f5e9c8;
+    --gold-pale:  #fdf6e3;
+    --slate:      #3a4a5c;
+    --slate-pale: #eaecf0;
+    --red:        #8b2020;
+    --red-light:  #f5e2e2;
+    --rule:       #d4cfc5;
+    --muted:      #6b6456;
+    --page-max:   900px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── COVER ─────────────────────────────── */
+  .cover {
+    background: var(--teal);
+    color: var(--paper);
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+
+  .cover-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .cover-bg-circle.c1 { width: 600px; height: 600px; top: -200px; right: -150px; }
+  .cover-bg-circle.c2 { width: 300px; height: 300px; bottom: -80px; left: -60px; }
+  .cover-bg-circle.c3 { width: 180px; height: 180px; top: 40%; left: 15%; }
+
+  .cover-inner {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 0 56px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-top {
+    padding-top: 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .cover-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.02em;
+  }
+
+  .cover-logo span {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+    font-weight: 400;
+  }
+
+  .cover-doc-type {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    text-align: right;
+    padding-top: 6px;
+  }
+
+  .cover-hero {
+    padding: 120px 0 80px;
+  }
+
+  .cover-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cover-eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: rgba(255,255,255,0.35);
+  }
+
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5.5vw, 66px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #fff;
+    max-width: 700px;
+    margin-bottom: 32px;
+  }
+
+  .cover h1 em {
+    font-style: italic;
+    color: #a8dbd5;
+  }
+
+  .cover-description {
+    font-size: 16px;
+    color: rgba(255,255,255,0.72);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  .cover-stats {
+    display: flex;
+    gap: 0;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding: 40px 0;
+    margin-top: 20px;
+  }
+
+  .cover-stat {
+    flex: 1;
+    padding-right: 40px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    margin-right: 40px;
+  }
+
+  .cover-stat:last-child {
+    border-right: none;
+    margin-right: 0;
+    padding-right: 0;
+  }
+
+  .cover-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #a8dbd5;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .cover-stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .cover-bottom {
+    padding: 32px 0;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cover-bottom-left {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .cover-bottom-right {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* ── NAVIGATION ─────────────────────────── */
+  .nav-bar {
+    background: var(--cream);
+    border-bottom: 1px solid var(--rule);
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-inner {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--teal);
+    margin-right: 20px;
+    white-space: nowrap;
+  }
+
+  .nav-bar a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+
+  .nav-bar a:hover {
+    background: var(--teal-pale);
+    color: var(--teal);
+  }
+
+  /* ── SECTIONS ───────────────────────────── */
+  .section-wrap {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .section {
+    padding: 80px 0 60px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section:last-child { border-bottom: none; }
+
+  .section-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  h2 em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 40px 0 16px;
+  }
+
+  p {
+    color: var(--muted);
+    margin-bottom: 16px;
+    max-width: 680px;
+  }
+
+  p strong { color: var(--ink); font-weight: 500; }
+
+  /* ── LEAD STATEMENT ─────────────────────── */
+  .lead-statement {
+    background: var(--teal);
+    color: #fff;
+    border-radius: 4px;
+    padding: 40px 48px;
+    margin: 40px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lead-statement::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 180px;
+    color: rgba(255,255,255,0.06);
+    position: absolute;
+    top: -30px;
+    left: 24px;
+    line-height: 1;
+  }
+
+  .lead-statement p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-weight: 400;
+    font-style: italic;
+    color: rgba(255,255,255,0.92);
+    line-height: 1.55;
+    max-width: 600px;
+    position: relative;
+    z-index: 1;
+    margin: 0;
+  }
+
+  .lead-statement .lead-attr {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-top: 20px;
+    font-style: normal;
+  }
+
+  /* ── HOW IT WORKS ───────────────────────── */
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin: 40px 0;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .flow-step {
+    padding: 32px 28px;
+    border-right: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .flow-step:last-child { border-right: none; }
+
+  .flow-step-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .flow-step-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--teal-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 18px;
+  }
+
+  .flow-step h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .flow-step p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0;
+    max-width: none;
+  }
+
+  .flow-arrow {
+    position: absolute;
+    right: -13px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--teal);
+    z-index: 2;
+  }
+
+  .flow-step:last-child .flow-arrow { display: none; }
+
+  /* ── TRIGGER GRID ───────────────────────── */
+  .trigger-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 32px 0;
+  }
+
+  .trigger-card {
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .trigger-card:hover {
+    box-shadow: 0 4px 24px rgba(26,92,82,0.08);
+  }
+
+  .trigger-card-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .trigger-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .trigger-icon.teal { background: var(--teal-pale); }
+  .trigger-icon.moss { background: var(--moss-pale); }
+  .trigger-icon.gold { background: var(--gold-light); }
+  .trigger-icon.slate { background: var(--slate-pale); }
+
+  .trigger-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+
+  .trigger-cat {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .trigger-card-body {
+    padding: 16px 24px 20px;
+  }
+
+  .trigger-signal {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+    line-height: 1.55;
+    max-width: none;
+  }
+
+  .trigger-signal strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .trigger-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 2px;
+    color: var(--teal);
+    background: var(--teal-pale);
+  }
+
+  .tag.moss { color: var(--moss); background: var(--moss-pale); }
+  .tag.gold { color: var(--gold); background: var(--gold-light); }
+  .tag.slate { color: var(--slate); background: var(--slate-pale); }
+
+  /* ── SEGMENT TABLE ──────────────────────── */
+  .segment-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 32px 0;
+    font-size: 13px;
+  }
+
+  .segment-table thead tr {
+    border-bottom: 2px solid var(--rule);
+  }
+
+  .segment-table th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 10px 16px;
+    text-align: left;
+    font-weight: 400;
+  }
+
+  .segment-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .segment-table tr:last-child td { border-bottom: none; }
+
+  .segment-table tr:hover td { background: var(--teal-faint); }
+
+  .seg-badge {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+
+  .seg-badge.teal { color: var(--teal); background: var(--teal-pale); }
+  .seg-badge.moss { color: var(--moss); background: var(--moss-pale); }
+  .seg-badge.gold { color: var(--gold); background: var(--gold-light); }
+  .seg-badge.slate { color: var(--slate); background: var(--slate-pale); }
+
+  .intent-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .intent-bar {
+    height: 6px;
+    background: var(--rule);
+    border-radius: 3px;
+    flex: 1;
+    max-width: 100px;
+    overflow: hidden;
+  }
+
+  .intent-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--teal);
+  }
+
+  .intent-bar-fill.high { background: var(--teal); }
+  .intent-bar-fill.medium { background: var(--gold); }
+
+  .intent-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ── CATEGORY ONE-PAGERS ────────────────── */
+  .category-sections {
+    border-top: 3px solid var(--teal);
+    background: var(--teal-faint);
+    padding: 0;
+  }
+
+  .cat-section {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .cat-section-inner {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 64px 40px;
+  }
+
+  .cat-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .cat-icon-large {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .cat-icon-large.teal { background: var(--teal-pale); }
+  .cat-icon-large.moss { background: var(--moss-pale); }
+  .cat-icon-large.gold { background: var(--gold-light); }
+  .cat-icon-large.slate { background: var(--slate-pale); }
+
+  .cat-header-text { flex: 1; }
+
+  .cat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .cat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+
+  .cat-subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 560px;
+    margin: 0;
+  }
+
+  .cat-kpis {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    background: #fff;
+    margin-bottom: 32px;
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+
+  .cat-kpi {
+    padding: 18px 24px;
+    border-right: 1px solid var(--rule);
+    text-align: center;
+    min-width: 90px;
+  }
+
+  .cat-kpi:last-child { border-right: none; }
+
+  .cat-kpi-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+
+  .cat-kpi-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+
+  .cat-body-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .cat-panel {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 24px;
+  }
+
+  .cat-panel-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .trigger-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .trigger-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .trigger-list li::before {
+    content: '→';
+    color: var(--teal);
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .pitch-box {
+    background: var(--teal);
+    color: rgba(255,255,255,0.88);
+    padding: 24px;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.65;
+    grid-column: 1 / -1;
+  }
+
+  .pitch-box strong {
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .pitch-box-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 12px;
+  }
+
+  /* ── FUNNEL METRICS ─────────────────────── */
+  .funnel-wrap {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 32px 0;
+  }
+
+  .funnel-stage {
+    padding: 24px 20px;
+    border-right: 1px solid var(--rule);
+    background: #fff;
+    text-align: center;
+    position: relative;
+  }
+
+  .funnel-stage:last-child { border-right: none; }
+
+  .funnel-stage-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .funnel-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .funnel-sub {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .funnel-pct {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--moss);
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  .funnel-arrow-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: var(--cream);
+    min-width: 20px;
+    border-right: 1px solid var(--rule);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ── CALLOUT ────────────────────────────── */
+  .callout {
+    border-left: 3px solid var(--teal);
+    background: var(--teal-faint);
+    padding: 20px 24px;
+    border-radius: 0 4px 4px 0;
+    margin: 24px 0;
+  }
+
+  .callout.gold {
+    border-left-color: var(--gold);
+    background: var(--gold-pale);
+  }
+
+  .callout-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+
+  .callout.gold .callout-label { color: var(--gold); }
+
+  .callout p {
+    font-size: 13px;
+    color: var(--ink);
+    margin: 0;
+    max-width: none;
+  }
+
+  /* ── PARTNER PITCH TEMPLATE ─────────────── */
+  .pitch-template {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 32px 36px;
+    margin: 32px 0;
+    position: relative;
+  }
+
+  .pitch-template-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .pitch-template-body {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.75;
+  }
+
+  .pitch-template-body .fill-in {
+    color: var(--teal);
+    font-style: italic;
+    font-weight: 500;
+    background: var(--teal-pale);
+    padding: 0 4px;
+    border-radius: 2px;
+  }
+
+  /* ── ECONOMICS TABLE ────────────────────── */
+  .econ-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 13px;
+  }
+
+  .econ-table thead tr {
+    background: var(--teal);
+    color: #fff;
+  }
+
+  .econ-table th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 400;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .econ-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: middle;
+    color: var(--ink);
+  }
+
+  .econ-table tr:last-child td { border-bottom: none; }
+
+  .econ-table tr:nth-child(even) td { background: var(--teal-faint); }
+
+  .highlight-val {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--teal);
+    font-size: 15px;
+  }
+
+  /* ── DIFFERENTIATOR GRID ────────────────── */
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 32px 0;
+  }
+
+  .diff-card {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 24px;
+  }
+
+  .diff-card-icon {
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+
+  .diff-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .diff-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0;
+    max-width: none;
+  }
+
+  /* ── FOOTER ─────────────────────────────── */
+  .footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.55);
+    padding: 48px 0;
+  }
+
+  .footer-inner {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .footer-tagline {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    max-width: 220px;
+    line-height: 1.6;
+  }
+
+  .footer-contact {
+    text-align: right;
+  }
+
+  .footer-contact-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 8px;
+  }
+
+  .footer-contact a {
+    color: #a8dbd5;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .footer-disclaimer {
+    width: 100%;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    margin-top: 16px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    line-height: 1.7;
+  }
+
+  /* ── PRINT / RESPONSIVE ─────────────────── */
+  @media (max-width: 700px) {
+    .section-wrap, .cover-inner { padding: 0 20px; }
+    .flow-steps { grid-template-columns: 1fr; }
+    .trigger-grid { grid-template-columns: 1fr; }
+    .cat-body-grid { grid-template-columns: 1fr; }
+    .diff-grid { grid-template-columns: 1fr; }
+    .funnel-wrap { grid-template-columns: 1fr 1fr; }
+    .cover h1 { font-size: 32px; }
+    .cover-stats { flex-direction: column; gap: 24px; }
+    .cover-stat { border-right: none; padding-right: 0; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px; margin-right: 0; }
+  }
+
+  @media print {
+    .nav-bar { display: none; }
+    .section { page-break-inside: avoid; }
+    .cat-section { page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     COVER
+════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-bg-circle c1"></div>
+  <div class="cover-bg-circle c2"></div>
+  <div class="cover-bg-circle c3"></div>
+
+  <div class="cover-inner">
+    <div class="cover-top">
+      <div class="cover-logo">
+        Bonsai
+        <span>bonsaiwealth.io</span>
+      </div>
+      <div class="cover-doc-type">
+        Partner Distribution Pack<br>
+        Confidential · Q1 2025
+      </div>
+    </div>
+
+    <div class="cover-hero">
+      <div class="cover-eyebrow">Affiliate Partner Programme</div>
+      <h1>We don't have <em>users.</em><br>We have a recurring flow of high-intent buyers.</h1>
+      <p class="cover-description">
+        Bonsai monitors the complete financial life of our members. When a goal or milestone triggers a real-world need — a mortgage, an insurance policy, an estate plan — we send the right user to the right partner at exactly the right moment.
+      </p>
+    </div>
+
+    <div class="cover-stats">
+      <div class="cover-stat">
+        <div class="cover-stat-num">4</div>
+        <div class="cover-stat-label">Intent segments actively monitored</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-num">12–18%</div>
+        <div class="cover-stat-label">Expected in-product CTR vs 1–3% industry average</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-num">20–35%</div>
+        <div class="cover-stat-label">Target post-click conversion vs 5–15% standard</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-inner">
+    <div class="cover-bottom">
+      <div class="cover-bottom-left">Strictly confidential · Not for distribution</div>
+      <div class="cover-bottom-right">bonsaiwealth.io</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════ -->
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <div class="nav-brand">Bonsai</div>
+    <a href="#proposition">The Proposition</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#triggers">Trigger Events</a>
+    <a href="#segments">User Segments</a>
+    <a href="#categories">Category Briefs</a>
+    <a href="#economics">Economics</a>
+    <a href="#pitch">Pitch Templates</a>
+  </div>
+</nav>
+
+<div class="section-wrap">
+
+<!-- ═══════════════════════════════════════
+     SECTION 1 — THE PROPOSITION
+════════════════════════════════════════ -->
+<div class="section" id="proposition">
+  <div class="section-eyebrow">01 — The Proposition</div>
+  <h2>Why Bonsai referrals are <em>different</em></h2>
+
+  <p>Most affiliate programmes operate on attention. They buy eyeballs and hope for conversion. Bonsai operates on <strong>intent signals</strong> — behavioural data that tells us a user has a genuine, time-sensitive financial need before they have articulated it anywhere else.</p>
+
+  <p>When Bonsai sends a user to a partner, that user has already demonstrated goal-directed behaviour inside our platform: they have set a target, tracked progress, engaged with planning tools, and reached a threshold that makes the referral relevant and timely. We are not advertising. We are routing.</p>
+
+  <div class="lead-statement">
+    <p>"We don't ask our users if they need a mortgage. We watch them save toward a house deposit for six months — and refer them to Better.com the week they hit 80% of their goal."</p>
+    <div class="lead-attr">— Bonsai Partner Proposition</div>
+  </div>
+
+  <div class="diff-grid">
+    <div class="diff-card">
+      <div class="diff-card-icon">🎯</div>
+      <h4>Intent, not attention</h4>
+      <p>Every referral is triggered by demonstrated behavioural intent in-platform — goal progress, chat prompts, asset thresholds. Not impressions.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-card-icon">⏱</div>
+      <h4>Timing is the edge</h4>
+      <p>We refer at the moment of peak intent — 80% toward a goal, an RSU vest date approaching, an insurance gap just surfaced. Not after the purchase.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-card-icon">💎</div>
+      <h4>Premium user profile</h4>
+      <p>Bonsai serves proactive, financially engaged users with meaningful investable assets. Higher LTV, lower churn, better conversion economics for partners.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-card-icon">🔁</div>
+      <h4>Recurring pipeline</h4>
+      <p>New users reach trigger thresholds every week. This is a steady, measurable flow — not a one-off campaign. Forecast it. Budget for it.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-card-icon">📊</div>
+      <h4>Fully instrumented</h4>
+      <p>Click-through, conversion, clawback rate, revenue per referral — reported transparently and regularly. Optimise together. Renegotiate CPA with data.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-card-icon">🤝</div>
+      <h4>Aligned incentives</h4>
+      <p>We earn only when our users convert. Our incentive is to refer fewer, better leads — the opposite of volume affiliate traffic.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 2 — HOW IT WORKS
+════════════════════════════════════════ -->
+<div class="section" id="how-it-works">
+  <div class="section-eyebrow">02 — How It Works</div>
+  <h2>From <em>user behaviour</em> to partner referral</h2>
+
+  <p>Bonsai's AI monitors every user's financial goals, plans, and in-app activity continuously. When a trigger event fires — a pre-defined threshold that signals readiness for a specific financial product — the platform surfaces a contextual, personalised recommendation. The user clicks through. The partner receives a verified, high-intent lead.</p>
+
+  <div class="flow-steps">
+    <div class="flow-step">
+      <div class="flow-step-num">Step 01</div>
+      <div class="flow-step-icon">🌱</div>
+      <h4>User sets goals &amp; tracks progress</h4>
+      <p>Members connect accounts, set financial goals (home purchase, retirement, travel, estate), and interact with Bonsai's AI planning tools and chat function daily or weekly.</p>
+      <div class="flow-arrow">→</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">Step 02</div>
+      <div class="flow-step-icon">⚡</div>
+      <h4>Trigger event fires</h4>
+      <p>Our models detect a behavioural signal: a goal milestone, an asset threshold, a conversation topic, an identified gap. This trigger is mapped to a specific partner category.</p>
+      <div class="flow-arrow">→</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">Step 03</div>
+      <div class="flow-step-icon">🎯</div>
+      <h4>Contextual partner placement served</h4>
+      <p>A personalised, in-context recommendation is surfaced — framed around the user's own data. Not a banner. A relevant, timely nudge that feels like advice from a trusted financial planner.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">What this looks like for the user</div>
+    <p>"You're 82% toward your house deposit goal — you're likely to be mortgage-ready in the next 2–3 months. If you'd like to get a rate estimate now, <strong>Better.com</strong> can give you a pre-approval in under 10 minutes without affecting your credit score." This is not an ad. It is a relevant action surfaced at the right moment in a trusted environment.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 3 — TRIGGER EVENTS
+════════════════════════════════════════ -->
+<div class="section" id="triggers">
+  <div class="section-eyebrow">03 — Trigger Events</div>
+  <h2>The signals we <em>monitor</em></h2>
+
+  <p>Trigger events are the specific behavioural and data signals that tell us a user is ready — or nearly ready — for a financial product or service. Below are the active trigger categories and the signals that fire them.</p>
+
+  <div class="trigger-grid">
+
+    <div class="trigger-card">
+      <div class="trigger-card-header">
+        <div class="trigger-icon teal">🏡</div>
+        <div>
+          <div class="trigger-title">Home Purchase Intent</div>
+          <div class="trigger-cat">Property &amp; Mortgage</div>
+        </div>
+      </div>
+      <div class="trigger-card-body">
+        <p class="trigger-signal">User has an active <strong>home savings goal</strong> and has reached a defined progress threshold, indicating they will be mortgage-ready within a defined window.</p>
+        <div class="trigger-tags">
+          <span class="tag">80%+ goal progress</span>
+          <span class="tag">Goal timeline &lt; 6 months</span>
+          <span class="tag">Mortgage chat prompt</span>
+          <span class="tag">Deposit target met</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="trigger-card">
+      <div class="trigger-card-header">
+        <div class="trigger-icon moss">🛡</div>
+        <div>
+          <div class="trigger-title">Insurance Gap Identified</div>
+          <div class="trigger-cat">Life, Income &amp; Health Insurance</div>
+        </div>
+      </div>
+      <div class="trigger-card-body">
+        <p class="trigger-signal">Bonsai's AI identifies a <strong>material gap</strong> between a user's current insurance coverage and their financial obligations or dependant profile — and prompts a recommendation.</p>
+        <div class="trigger-tags">
+          <span class="tag moss">Gap flagged by AI</span>
+          <span class="tag moss">Life event detected</span>
+          <span class="tag moss">Income protection gap</span>
+          <span class="tag moss">User chat enquiry</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="trigger-card">
+      <div class="trigger-card-header">
+        <div class="trigger-icon gold">📈</div>
+        <div>
+          <div class="trigger-title">RSU / Equity Tax Event</div>
+          <div class="trigger-cat">Tax &amp; Equity Planning</div>
+        </div>
+      </div>
+      <div class="trigger-card-body">
+        <p class="trigger-signal">User has tracked <strong>upcoming RSU vesting, ESOP grants, or equity sale proceeds</strong> in their financial plan, triggering a need for specialised tax planning and equity management services.</p>
+        <div class="trigger-tags">
+          <span class="tag gold">RSU vest date entered</span>
+          <span class="tag gold">Equity value threshold</span>
+          <span class="tag gold">Tax question in chat</span>
+          <span class="tag gold">Concentrated position flagged</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="trigger-card">
+      <div class="trigger-card-header">
+        <div class="trigger-icon slate">📋</div>
+        <div>
+          <div class="trigger-title">Estate Planning Gap</div>
+          <div class="trigger-cat">Wills, Trusts &amp; Estate</div>
+        </div>
+      </div>
+      <div class="trigger-card-body">
+        <p class="trigger-signal">User's <strong>net worth, family status, or life event data</strong> signals a need for estate planning that their current documentation does not cover — no will, no trust, new dependants.</p>
+        <div class="trigger-tags">
+          <span class="tag slate">NW above threshold</span>
+          <span class="tag slate">No estate plan on file</span>
+          <span class="tag slate">Marriage / child event</span>
+          <span class="tag slate">Estate chat prompt</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="callout gold">
+    <div class="callout-label">Additional emerging triggers</div>
+    <p>As our user base matures, additional trigger categories are being developed: <strong>travel goal completion</strong> (travel / concierge services), <strong>investable assets above threshold</strong> (alternative investments, private markets), <strong>vehicle purchase goal</strong> (automotive), and <strong>529 / education savings</strong> (EdTech, savings platforms).</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 4 — USER SEGMENTS
+════════════════════════════════════════ -->
+<div class="section" id="segments">
+  <div class="section-eyebrow">04 — User Segments</div>
+  <h2>Who we're <em>sending</em> you</h2>
+
+  <p>Rather than demographic targeting, Bonsai segments its user base by <strong>active financial intent</strong> — what the user is trying to do, right now, based on their goals and behaviour in-platform. This produces segments with exceptionally high signal quality for partner matching.</p>
+
+  <table class="segment-table">
+    <thead>
+      <tr>
+        <th>Segment</th>
+        <th>Trigger Category</th>
+        <th>Typical User Profile</th>
+        <th>Intent Signal Strength</th>
+        <th>Referral Partner Match</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Mortgage-Intent</strong><br><span style="font-size:11px;color:var(--muted)">Actively saving for a home purchase, within 6 months of goal</span></td>
+        <td><span class="seg-badge teal">Home Purchase</span></td>
+        <td>28–40, dual income, renting, has deposit account tracked in Bonsai</td>
+        <td>
+          <div class="intent-bar-wrap">
+            <div class="intent-bar"><div class="intent-bar-fill high" style="width:92%"></div></div>
+            <span class="intent-label">Very High</span>
+          </div>
+        </td>
+        <td>Better.com, local mortgage brokers</td>
+      </tr>
+      <tr>
+        <td><strong>Insurance-Gap</strong><br><span style="font-size:11px;color:var(--muted)">AI-flagged coverage gap relative to obligations</span></td>
+        <td><span class="seg-badge moss">Insurance</span></td>
+        <td>30–45, married or with dependants, recently experienced life event</td>
+        <td>
+          <div class="intent-bar-wrap">
+            <div class="intent-bar"><div class="intent-bar-fill high" style="width:85%"></div></div>
+            <span class="intent-label">High</span>
+          </div>
+        </td>
+        <td>Policygenius, Ladder Life, Haven Life</td>
+      </tr>
+      <tr>
+        <td><strong>RSU / Tax-Event</strong><br><span style="font-size:11px;color:var(--muted)">Equity vesting in next 90 days, needs tax strategy</span></td>
+        <td><span class="seg-badge gold">Equity &amp; Tax</span></td>
+        <td>28–42, tech or startup employee, equity in financial plan</td>
+        <td>
+          <div class="intent-bar-wrap">
+            <div class="intent-bar"><div class="intent-bar-fill high" style="width:95%"></div></div>
+            <span class="intent-label">Very High</span>
+          </div>
+        </td>
+        <td>Harness Wealth, EquityBee, Column Tax</td>
+      </tr>
+      <tr>
+        <td><strong>Estate-Planning</strong><br><span style="font-size:11px;color:var(--muted)">Net worth &gt; threshold, no current estate plan</span></td>
+        <td><span class="seg-badge slate">Estate</span></td>
+        <td>35–55, married, has children, $500K+ in assets, no will or trust</td>
+        <td>
+          <div class="intent-bar-wrap">
+            <div class="intent-bar"><div class="intent-bar-fill medium" style="width:78%"></div></div>
+            <span class="intent-label">High</span>
+          </div>
+        </td>
+        <td>Trust &amp; Will, Wealth Counsel</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Each segment is a <strong>distinct, filterable cohort</strong> — not a lookalike audience. We can report on cohort size, weekly new entries, engagement rates, and downstream conversion by segment. This is the data we use to negotiate economics with you, and to prove ongoing value.</p>
+</div>
+
+</div><!-- end section-wrap -->
+
+<!-- ═══════════════════════════════════════
+     SECTION 5 — CATEGORY ONE-PAGERS
+════════════════════════════════════════ -->
+<div class="category-sections" id="categories">
+
+  <div class="section-wrap" style="padding-bottom: 0; padding-top: 0;">
+    <div class="section" style="border-bottom: none; padding-bottom: 20px;">
+      <div class="section-eyebrow">05 — Category Briefs</div>
+      <h2>One-pagers for each <em>partner category</em></h2>
+      <p>The following pages are designed to be shared individually with prospective partners in each category. They present the Bonsai intent-qualified referral proposition in the language of each vertical.</p>
+    </div>
+  </div>
+
+  <!-- ── CATEGORY: MORTGAGE ── -->
+  <div class="cat-section" id="cat-mortgage">
+    <div class="cat-section-inner">
+      <div class="cat-header" style="flex-wrap:wrap; gap:20px;">
+        <div class="cat-icon-large teal">🏡</div>
+        <div class="cat-header-text">
+          <div class="cat-label">Category Brief · Mortgage &amp; Home Finance</div>
+          <div class="cat-title">Mortgage-Ready Users, Delivered at the Right Moment</div>
+          <p class="cat-subtitle">Bonsai refers users who have been actively saving toward a home purchase goal inside our platform — not users who clicked a house ad. These are users with tracked deposit progress, who are within months of being mortgage-ready.</p>
+        </div>
+        <div class="cat-kpis">
+          <div class="cat-kpi">
+            <div class="cat-kpi-val">80%</div>
+            <div class="cat-kpi-label">Min. deposit<br>progress to trigger</div>
+          </div>
+          <div class="cat-kpi">
+            <div class="cat-kpi-val">&lt;6mo</div>
+            <div class="cat-kpi-label">Goal timeline<br>at referral</div>
+          </div>
+          <div class="cat-kpi">
+            <div class="cat-kpi-val">~$850</div>
+            <div class="cat-kpi-label">Industry CPA<br>for mortgage leads</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-body-grid">
+        <div class="cat-panel">
+          <div class="cat-panel-title">Trigger events monitored</div>
+          <ul class="trigger-list">
+            <li>User's home savings goal reaches 80% of target deposit amount</li>
+            <li>Goal timeline shortens to under 6 months based on saving rate</li>
+            <li>User prompts Bonsai AI with mortgage or pre-approval questions</li>
+            <li>User adds a property purchase date to their financial plan</li>
+            <li>Deposit savings balance exceeds minimum threshold</li>
+          </ul>
+        </div>
+        <div class="cat-panel">
+          <div class="cat-panel-title">What the referral looks like</div>
+          <ul class="trigger-list">
+            <li>Contextual in-app card: "You're 82% toward your deposit goal — get a rate estimate"</li>
+            <li>AI chat follow-up after mortgage-related question with partner link</li>
+            <li>Weekly goal summary nudge when user is within the trigger window</li>
+            <li>User lands on partner pre-qualification page via tracked affiliate link</li>
+          </ul>
+        </div>
+        <div class="pitch-box">
+          <div class="pitch-box-label">How to position this with your team</div>
+          <strong>We have a recurring flow of mortgage-intent users.</strong> Each week, a defined cohort of our members crosses the 80% deposit threshold — they are on the cusp of needing a mortgage, and they trust Bonsai's recommendation. We refer them to you at the moment of peak readiness. Compare this to your current affiliate traffic: users who clicked a financial media ad with no verified deposit history, no goal context, and no platform trust. We are offering intent, not eyeballs.
+        </div>
+      </div>
+
+      <div class="funnel-wrap" style="margin-top:24px;">
+        <div class="funnel-stage">
+          <div class="funnel-stage-label">Total segment</div>
+          <div class="funnel-num">—</div>
+          <div class="funnel-sub">Mortgage-intent<br>users tracked</div>
+        </div>
+        <div class="funnel-stage">
+          <div class="funnel-stage-label">Trigger fired</div>
+          <div class="funnel-num">—</div>
+          <div class="funnel-sub">80% threshold<br>reached</div>
+          <div class="funnel-pct">∼ xx% of segment</div>
+        </div>
+        <div class="funnel-stage">
+          <div class="funnel-stage-label">Clicked referral</div>
+          <div class="funnel-num">—</div>
+          <div class="funnel-sub">Clicked through<br>to partner</div>
+          <div class="funnel-pct">Target: 12–18% CTR</div>
+        </div>
+        <div class="funnel-stage">
+          <div class="funnel-stage-label">Converted</div>
+          <div class="funnel-num">—</div>
+          <div class="funnel-sub">Pre-approval<br>or application</div>
+          <div class="funnel-pct">Target: 20–35%</div>
+        </div>
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin-top:8px;">Live funnel metrics to be shared with signed partners upon integration. Illustrative structure shown above.</p>
+    </div>
+  </div>
+
+  <!-- ── CATEGORY: INSURANCE ── -->
+  <div class="cat-section" id="cat-insurance">
+    <div class="cat-section-inner">
+      <div class="cat-header" style="flex-wrap:wrap; gap:20px;">
+        <div class="cat-icon-large moss">🛡</div>
+        <div class="cat-header-text">
+          <div class="cat-label">Category Brief · Life &amp; Income Insurance</div>
+          <div class="cat-title">Users Who Already Know They're Underinsured</div>
+          <p class="cat-subtitle">Bonsai's AI surfaces insurance gaps proactively as part of every user's financial health review. When a gap is identified, the user has already been shown the exposure — your partner placement arrives at the moment of maximum receptivity.</p>
+        </div>
+        <div class="cat-kpis">
+          <div class="cat-kpi">
+            <div class="cat-kpi-val">AI</div>
+            <div class="cat-kpi-label">Gap identified<br>by Bonsai models</div>
+          </div>
+          <div class="cat-kpi">
+            <div class="cat-kpi-val">$800</div>
+            <div class="cat-kpi-label">Typical term life<br>CPA in market</div>
+          </div>
+          <div class="cat-kpi">
+            <div class="cat-kpi-val">High</div>
+            <div class="cat-kpi-label">Receptivity at<br>point of referral</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-body-grid">
+        <div class="cat-panel">
+          <div class="cat-panel-title">Trigger events monitored</div>
+          <ul class="trigger-list">
+            <li>Bonsai AI flags gap between income/obligations and current coverage</li>
+            <li>User has dependants in financial profile with no life insurance on record</li>
+            <li>Life event detected: marriage, new child, property purchase</li>
+            <li>User asks Bonsai AI about insurance, protection, or income replacement</li>
+            <li>Existing coverage identified as expiring or lapsing</li>
+          </ul>
+        </div>
+        <div class="cat-panel">
+          <div class="cat-panel-title">What the referral looks like</div>
+          <ul class="trigger-list">
+            <li>"Your financial plan shows a £X income protection gap — here's how to close it"</li>
+            <li>Gap visualisation in goal summary followed by partner CTA</li>
+            <li>AI chat response to insurance question includes partner recommendation</li>
+            <li>Re-engagement nudge at policy review intervals</li>
+          </ul>
+        </div>
+        <div class="pitch-box" style="background: var(--moss);">
+          <div class="pitch-box-label">How to position this with your team</div>
+          <strong>We don't show users an insurance ad. We show users their coverage gap — and then refer them to you.</strong> By the time a Bonsai user sees your brand, they have already seen a personalised calculation of what they are exposed to. They are not browsing. They are acting. Our insurance-gap segment consists exclusively of users who have been through that gap analysis — the highest-readiness audience in the market.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CATEGORY: RSU / TAX ── -->
+  <div class="cat-section" id="cat-rsu">
+    <div class="cat-section-inner">
+      <div class="cat-header" style="flex-wrap:wrap; gap:20px;">
+        <div class="cat-icon-large gold">📈</div>
+        <div class="cat-header-text">
+          <div class="cat-label">Category Brief · Equity, RSU &amp; Tax Planning</div>
+          <div class="cat-title">The Moment Before the Vest: High-Value, Time-Sensitive</div>
+          <p class="cat-subtitle">RSU and equity tax events are among the highest-value referral opportunities in personal finance — and the most time-sensitive. Bonsai users who have entered vesting schedules are tracked 90 days out, giving partners a window to engage before the event and before competitors.</p>
+        </div>
+        <div class="cat-kpis">
+          <div class="cat-kpi">
+            <div class="cat-kpi-val">90d</div>
+            <div class="cat-kpi-label">Pre-vest<br>referral window</div>
+          </div>
+          <div class="cat-kpi">
+            <div class="cat-kpi-val">$1,200+</div>
+            <div class="cat-kpi-label">Equity tax CPA<br>in market</div>
+          </div>
+          <div class="cat-kpi">
+            <div class="cat-kpi-val">Very High</div>
+            <div class="cat-kpi-label">Intent strength<br>at trigger</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-body-grid">
+        <div class="cat-panel">
+          <div class="cat-panel-title">Trigger events monitored</div>
+          <ul class="trigger-list">
+            <li>User enters RSU or ESOP vesting date within 90 days in financial plan</li>
+            <li>Equity value exceeds threshold requiring tax planning attention</li>
+            <li>User asks Bonsai AI about RSU tax, AMT, 83(b) election, or QSBS</li>
+            <li>Concentrated stock position flagged as diversification risk</li>
+            <li>Secondary sale or liquidity event referenced in plan or chat</li>
+          </ul>
+        </div>
+        <div class="cat-panel">
+          <div class="cat-panel-title">What the referral looks like</div>
+          <ul class="trigger-list">
+            <li>"Your RSUs vest in 68 days — here's what your tax liability looks like and how to plan for it"</li>
+            <li>Equity event timeline view with Harness Wealth or Column Tax CTA</li>
+            <li>AI chat follow-up after equity tax question</li>
+            <li>Pre-vest reminder sequence if user has not acted within 30 days</li>
+          </ul>
+        </div>
+        <div class="pitch-box" style="background: #7a5a10;">
+          <div class="pitch-box-label">How to position this with your team</div>
+          <strong>RSU vesting is a predictable, date-driven event — and we know when it's happening.</strong> Our users have entered their vest schedules in their Bonsai plan. We refer them to you 60–90 days before the vest date, when tax planning is still actionable. This is the rarest kind of lead: high asset value, known deadline, and a user who is already thinking about the financial implications. We have a recurring flow of this segment entering the 90-day window each month.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CATEGORY: ESTATE PLANNING ── -->
+  <div class="cat-section" id="cat-estate">
+    <div class="cat-section-inner">
+      <div class="cat-header" style="flex-wrap:wrap; gap:20px;">
+        <div class="cat-icon-large slate">📋</div>
+        <div class="cat-header-text">
+          <div class="cat-label">Category Brief · Estate Planning &amp; Wills</div>
+          <div class="cat-title">Affluent Users With an Identified Estate Gap</div>
+          <p class="cat-subtitle">Estate planning is chronically deferred — even by affluent, financially aware people. Bonsai identifies users whose net worth and family profile create a clear estate planning need, and surfaces the gap in a context that converts avoidance into action.</p>
+        </div>
+        <div class="cat-kpis">
+          <div class="cat-kpi">
+            <div class="cat-kpi-val">$500K+</div>
+            <div class="cat-kpi-label">Typical NW<br>of referred user</div>
+          </div>
+          <div class="cat-kpi">
+            <div class="cat-kpi-val">$400</div>
+            <div class="cat-kpi-label">Trust &amp; Will<br>CPA benchmark</div>
+          </div>
+          <div class="cat-kpi">
+            <div class="cat-kpi-val">Warm</div>
+            <div class="cat-kpi-label">Post-gap<br>conversation intent</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-body-grid">
+        <div class="cat-panel">
+          <div class="cat-panel-title">Trigger events monitored</div>
+          <ul class="trigger-list">
+            <li>Net worth crosses threshold with no estate plan documented in Bonsai</li>
+            <li>User has dependants in financial profile with no guardian or trust noted</li>
+            <li>Life event: marriage, new child, property acquisition, inheritance</li>
+            <li>User asks Bonsai AI about wills, trusts, inheritance, or beneficiaries</li>
+            <li>Estate plan flagged in health check as missing or outdated</li>
+          </ul>
+        </div>
+        <div class="cat-panel">
+          <div class="cat-panel-title">What the referral looks like</div>
+          <ul class="trigger-list">
+            <li>"Your financial plan doesn't include a will — here's why it matters at your current net worth"</li>
+            <li>Estate gap flagged in quarterly financial health review</li>
+            <li>AI chat response to will or trust question with Trust &amp; Will referral</li>
+            <li>Annual estate planning nudge tied to tax season</li>
+          </ul>
+        </div>
+        <div class="pitch-box" style="background: var(--slate);">
+          <div class="pitch-box-label">How to position this with your team</div>
+          <strong>Estate planning leads are not found — they are created.</strong> The challenge in this category is not finding people who need estate planning. It is converting the enormous population who know they need it but keep deferring. Bonsai's AI does the work of surfacing the gap in a trusted, data-informed context. By the time a user sees your partner placement, they have already been shown what they are exposing their family to. That is not a cold lead. That is a pre-converted one.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end category-sections -->
+
+<div class="section-wrap">
+
+<!-- ═══════════════════════════════════════
+     SECTION 6 — ECONOMICS
+════════════════════════════════════════ -->
+<div class="section" id="economics">
+  <div class="section-eyebrow">06 — Economics</div>
+  <h2>What you should expect to <em>pay — and earn</em></h2>
+
+  <p>Intent-qualified leads from Bonsai carry a conversion rate premium over standard affiliate traffic. The CPA we seek reflects this — but the economics work strongly in your favour when viewed on a cost-per-acquisition basis versus market alternatives.</p>
+
+  <table class="econ-table">
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Market CPA Range</th>
+        <th>Bonsai CPA Target</th>
+        <th>Conversion Premium</th>
+        <th>CPA Efficiency vs Market</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Mortgage / Home Finance</strong></td>
+        <td>$600–$1,200</td>
+        <td><span class="highlight-val">$800–$1,000</span></td>
+        <td>2–3× intent strength</td>
+        <td>Comparable CPA, higher close rate</td>
+      </tr>
+      <tr>
+        <td><strong>Life &amp; Income Insurance</strong></td>
+        <td>$400–$900</td>
+        <td><span class="highlight-val">$600–$800</span></td>
+        <td>Gap-aware users convert faster</td>
+        <td>Lower effective CPA at same close %</td>
+      </tr>
+      <tr>
+        <td><strong>Equity &amp; RSU Tax Planning</strong></td>
+        <td>$900–$1,500</td>
+        <td><span class="highlight-val">$1,000–$1,200</span></td>
+        <td>Time-bound urgency increases close</td>
+        <td>Premium paid, premium delivered</td>
+      </tr>
+      <tr>
+        <td><strong>Estate Planning &amp; Wills</strong></td>
+        <td>$200–$500</td>
+        <td><span class="highlight-val">$300–$450</span></td>
+        <td>Pre-converted intent via gap</td>
+        <td>Significantly higher vs cold traffic</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="callout-label">How we propose to structure the relationship</div>
+    <p>We begin with a <strong>standard CPA agreement</strong> per category. After 60–90 days of live referrals, we have conversion data to justify a renegotiation — either toward higher CPA (given superior conversion) or volume bonuses. We are not asking you to take our word for the conversion premium. We are asking you to test it, measure it, and pay for what it delivers.</p>
+  </div>
+
+  <div class="callout gold">
+    <div class="callout-label">A note on clawback</div>
+    <p>We are aware that most affiliate categories carry clawback windows (90 days for mortgages, 12 months for life insurance). Bonsai's incentive is aligned: we earn only when you earn. We have no interest in referring users who will cancel or default — that destroys our clawback rate. Our intent-qualification model is the mechanism by which we protect both parties from clawback risk.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 7 — PITCH TEMPLATES
+════════════════════════════════════════ -->
+<div class="section" id="pitch">
+  <div class="section-eyebrow">07 — Pitch Templates</div>
+  <h2>How to open the <em>conversation</em></h2>
+
+  <p>The following scripts are for use in first meetings with prospective partners. They are designed to shift the conversation from "would you let us into your affiliate programme?" to "we have a recurring flow of verified, high-intent users in your category."</p>
+
+  <h3>Opening pitch — all categories</h3>
+  <div class="pitch-template">
+    <div class="pitch-template-label">Verbal / Meeting Script · Universal Opener</div>
+    <div class="pitch-template-body">
+      <p>"The reason I'm here is not to ask you for a spot in your affiliate programme. I want to show you something specific.<br><br>
+      Bonsai is an AI wealth platform. Our users set financial goals — home purchases, retirement, estate planning, equity events — and track their progress inside our app. As part of that, our AI continuously monitors their financial situation for gaps and trigger moments.<br><br>
+      What that means for you is that right now, we have a defined cohort of users who are <span class="fill-in">[80% toward a home deposit / have an identified insurance gap / have an RSU vest in the next 90 days]</span>. These users are in your market. They are ready. And they trust a recommendation from Bonsai in a way they would never trust a banner ad.<br><br>
+      We're not offering you traffic. We're offering you a recurring flow of <span class="fill-in">[category]</span>-intent users, delivered at the moment they need you most. The question I'd like to explore is: what would that be worth to you?"</p>
+    </div>
+  </div>
+
+  <h3>Objection: "We already have an affiliate programme"</h3>
+  <div class="pitch-template">
+    <div class="pitch-template-label">Objection Handling Script</div>
+    <div class="pitch-template-body">
+      <p>"That's exactly why I'm here — and I'd like to benchmark against it.<br><br>
+      The standard affiliate model brings you users who clicked an ad or read a comparison article. Our model brings you users who have been tracked inside Bonsai for months, who have a specific financial goal, and who have hit a data-defined trigger threshold that signals readiness for your product.<br><br>
+      I'd ask you one thing: pull your current affiliate conversion rates by source. Most of our prospective partners are seeing 5–10% post-click conversion on standard affiliate traffic. We are targeting 20–35% — because the intent is already there when they arrive.<br><br>
+      Give us a 60-day test window. We'll track everything. And at the end of it, we'll sit down with the data and discuss what a longer-term relationship looks like."</p>
+    </div>
+  </div>
+
+  <h3>Closing ask — data-first partnership</h3>
+  <div class="pitch-template">
+    <div class="pitch-template-label">Closing Script · First Meeting</div>
+    <div class="pitch-template-body">
+      <p>"Here's what I'd like to propose as a starting point.<br><br>
+      We sign a simple CPA agreement — <span class="fill-in">[$X per [conversion event]]</span>. We integrate via your existing affiliate tracking platform. We begin sending you users in the <span class="fill-in">[category]</span> segment when the trigger fires. You see the traffic. You see the conversion. You see what these users look like compared to your other affiliate sources.<br><br>
+      After 60 days, we review the data together. If the conversion rate is what we expect, we renegotiate the CPA upward — you're getting better leads, we earn more for delivering them. If it isn't, we learn what to fix together.<br><br>
+      We're not asking for a long-term commitment or a large upfront investment. We're asking for a data-driven starting point — and we're confident the numbers will make the case for us."</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- end section-wrap -->
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Bonsai</div>
+      <div class="footer-tagline">AI-powered wealth management. The complete financial life of your users, monitored and acted on.</div>
+    </div>
+    <div class="footer-contact">
+      <div class="footer-contact-label">Partnership Enquiries</div>
+      <a href="https://www.bonsaiwealth.io">bonsaiwealth.io</a>
+    </div>
+    <div class="footer-disclaimer">
+      This document is confidential and intended solely for prospective affiliate partners. All user metrics, funnel data, and conversion projections are illustrative and based on expected performance benchmarks — not historical reported data. Actual results will vary. User data referenced in trigger segments is anonymised, aggregated, and subject to Bonsai's privacy policy and applicable data protection regulations. This document does not constitute a binding commercial offer. Partnership terms are subject to negotiation and formal agreement. Bonsai does not guarantee specific referral volumes, conversion rates, or revenue outcomes to affiliate partners.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
